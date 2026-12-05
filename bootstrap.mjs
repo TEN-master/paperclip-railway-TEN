@@ -47,6 +47,7 @@ try {
   console.log("");
 } catch (err) {
   console.error("Bootstrap failed:", err.message);
+  process.exitCode = 1;
 } finally {
   await sql.end();
 }
