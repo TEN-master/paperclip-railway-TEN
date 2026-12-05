@@ -4,9 +4,14 @@
 # syntax=docker/dockerfile:1.20
 FROM node:24-trixie-slim AS build
 RUN apt-get update \
-  && apt-get install -y --no-install-recommends ca-certificates curl git python3 \
+  && apt-get install -y --no-install-recommends ca-certificates curl git python3 build-essential pkg-config libssl-dev \
   && rm -rf /var/lib/apt/lists/* \
   && corepack enable
+
+# Rust toolchain: the server build compiles the Paperclip runner (cargo).
+# rust-toolchain.toml in the repo selects the exact compiler version.
+ENV RUSTUP_HOME=/usr/local/rustup CARGO_HOME=/usr/local/cargo PATH=/usr/local/cargo/bin:$PATH
+RUN curl -fsSL https://sh.rustup.rs | sh -s -- -y --profile minimal --default-toolchain none
 
 ARG PAPERCLIP_VERSION=master
 WORKDIR /app
