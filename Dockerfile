@@ -2,7 +2,7 @@
 # Clones and builds the latest Paperclip from GitHub.
 
 # syntax=docker/dockerfile:1.20
-FROM node:lts-trixie-slim AS build
+FROM node:22-trixie-slim AS build
 RUN apt-get update \
   && apt-get install -y --no-install-recommends ca-certificates curl git python3 \
   && rm -rf /var/lib/apt/lists/* \
@@ -17,7 +17,7 @@ RUN pnpm --filter @paperclipai/ui build \
   && pnpm --filter @paperclipai/server build \
   && test -f server/dist/index.js
 
-FROM node:lts-trixie-slim AS production
+FROM node:22-trixie-slim AS production
 RUN apt-get update \
   && apt-get install -y --no-install-recommends ca-certificates gosu openssh-client jq git \
   && rm -rf /var/lib/apt/lists/* \
